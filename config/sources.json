@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {"name":"OpenAI News","url":"https://openai.com/news/rss.xml","kind":"rss","tier":1,"categories":["算法","应用","公司"],"lang":"en","required":false},
+    {"name":"NVIDIA Blog","url":"https://blogs.nvidia.com/feed/","kind":"rss","tier":1,"categories":["算力","公司"],"lang":"en","required":true},
+    {"name":"Google AI Blog","url":"https://blog.google/technology/ai/rss/","kind":"rss","tier":1,"categories":["算法","应用","公司"],"lang":"en","required":true},
+    {"name":"Google DeepMind","url":"https://deepmind.google/blog/rss.xml","kind":"rss","tier":1,"categories":["算法","数据","应用"],"lang":"en","required":false},
+    {"name":"Hugging Face Blog","url":"https://huggingface.co/blog/feed.xml","kind":"rss","tier":1,"categories":["算法","数据"],"lang":"en","required":true},
+    {"name":"Hugging Face Daily Papers","url":"https://huggingface.co/api/daily_papers","kind":"hf_papers","tier":1,"categories":["算法","数据"],"lang":"en","min_score":10,"required":false},
+    {"name":"Meta Engineering AI","url":"https://engineering.fb.com/category/ml-applications/feed/","kind":"rss","tier":1,"categories":["算力","算法","应用"],"lang":"en","required":false},
+    {"name":"Microsoft Research","url":"https://www.microsoft.com/en-us/research/feed/","kind":"rss","tier":1,"categories":["算法","数据","应用"],"lang":"en","required":false},
+    {"name":"AWS Machine Learning","url":"https://aws.amazon.com/blogs/machine-learning/feed/","kind":"rss","tier":1,"categories":["算力","应用"],"lang":"en","required":false},
+    {"name":"Qwen Blog","url":"https://qwenlm.github.io/blog/index.xml","kind":"rss","tier":1,"categories":["算法","应用","公司"],"lang":"zh","required":false},
+    {"name":"TechCrunch AI","url":"https://techcrunch.com/category/artificial-intelligence/feed/","kind":"rss","tier":2,"categories":["应用","公司"],"lang":"en","required":false},
+    {"name":"The Verge AI","url":"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml","kind":"rss","tier":2,"categories":["应用","公司"],"lang":"en","required":false},
+    {"name":"VentureBeat AI (disabled: remote transport blocked)","url":"https://venturebeat.com/category/ai/feed/","kind":"rss","tier":2,"categories":["算力","应用","公司"],"lang":"en","required":false,"enabled":false},
+    {"name":"MIT Technology Review AI","url":"https://www.technologyreview.com/topic/artificial-intelligence/feed","kind":"rss","tier":2,"categories":["算法","应用","公司"],"lang":"en","required":false},
+    {"name":"Hacker News AI","url":"https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20OpenAI%20OR%20Claude%20OR%20DeepSeek%20OR%20Anthropic&tags=story&hitsPerPage=60","kind":"hn","tier":2,"categories":["算法","应用","公司"],"lang":"en","min_score":60,"required":false},
+    {"name":"GitHub AI Trending (disabled: api robots policy)","url":"https://api.github.com/search/repositories?q=topic:ai+created:%3E=__SINCE_7D__&sort=stars&order=desc&per_page=30","kind":"github","tier":2,"categories":["算法","应用","数据"],"lang":"en","min_score":80,"required":false,"enabled":false},
+    {"name":"机器之心 (disabled: feed/robots check failed)","url":"https://www.jiqizhixin.com/rss","kind":"rss","tier":2,"categories":["算法","应用","公司"],"lang":"zh","required":false,"enabled":false},
+    {"name":"量子位","url":"https://www.qbitai.com/feed","kind":"rss","tier":2,"categories":["算力","算法","应用","公司"],"lang":"zh","required":false},
+    {"name":"arXiv AI/ML (disabled: robots disallows access)","url":"https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=80","kind":"arxiv","tier":1,"categories":["算法","数据"],"lang":"en","required":false,"enabled":false}
+  ],
+  "max_entries_per_source": 100,
+  "max_candidates": 48,
+  "max_evidence_chars": 2200,
+  "min_source_success_ratio": 0.55,
+  "fetch_article_body": true,
+  "user_agent": "AIFrontierDigest/0.2 (+personal daily research; respects robots.txt)"
+}

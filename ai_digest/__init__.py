@@ -1,0 +1,1 @@
+"""Daily AI briefing pipeline."""

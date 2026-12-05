@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI前沿日报 {{ report.date }}</title></head>
+<body style="margin:0;background:#f2f5f9;color:#192638;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:18px 10px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background:#ffffff;border-radius:14px;"><tr><td style="padding:24px 20px;">
+<p style="color:#3270aa;font-size:12px;letter-spacing:2px;margin:0;">AI FRONTIER · DAILY BRIEFING &amp; STUDIO</p>
+<h1 style="font-size:26px;margin:12px 0;">AI前沿日报</h1>
+<p style="color:#586779;font-size:13px;line-height:1.8;">{{ report.date }} · 预计阅读3—5分钟<br>{{ report.start.strftime('%m-%d %H:%M') }} — {{ report.end.strftime('%m-%d %H:%M') }} 北京时间</p>
+{% if report.demo %}<p style="padding:12px;background:#fff0da;color:#7b4800;border-radius:8px;">虚构演示样例，仅用于检查流程和排版，不是真实新闻。</p>{% endif %}
+{% for warning in report.warnings %}<p style="padding:10px;background:#fff0da;font-size:13px;line-height:1.8;border-radius:8px;">{{ warning }}</p>{% endfor %}
+<h2 style="font-size:18px;color:#245a90;">今日核心观察</h2>
+<p style="font-size:16px;line-height:1.9;">{{ report.observation }}</p>
+{% if not rows %}<p style="line-height:1.9;">{% if report.warnings and report.warnings[0].startswith('信息获取不完整') %}信息获取不完整，暂不能判断今日是否存在重要变化。{% else %}本次监测范围内没有筛选出足够重要的新变化。{% endif %}</p>{% endif %}
+{% for row in rows %}
+<div style="border-top:1px solid #e1e7ef;padding:18px 0 8px;">
+<p style="color:#3270aa;font-size:12px;margin:0;">{{ row.item.category }} · {{ '%02d' | format(loop.index) }}{% if row.article.heat %} · 热度 {{ row.article.heat }}{% endif %}</p>
+<h2 style="font-size:19px;line-height:1.5;margin:8px 0 12px;">{{ row.article.title }}</h2>
+<p style="font-size:15px;line-height:1.9;margin:8px 0;"><strong>事实：</strong>{{ row.item.fact }}</p>
+<p style="font-size:15px;line-height:1.9;margin:8px 0;"><strong>分析：</strong>{{ row.item.analysis }}</p>
+<p style="font-size:12px;color:#586779;line-height:1.8;">{{ row.article.source }} · {{ row.article.published_at.astimezone(tz).strftime('%Y-%m-%d %H:%M') }} 北京时间<br>依据：{% if row.article.evidence_kind == 'article' %}公开正文{% else %}来源摘要（{{ row.article.evidence_kind }}）{% endif %}</p>
+<a href="{{ row.article.url }}" style="display:inline-block;padding:10px 0;color:#1668ad;font-size:14px;text-decoration:underline;">阅读原文 ↗</a>
+</div>{% endfor %}
+<div style="background:#edf4fc;padding:14px;margin-top:18px;border-radius:8px;">
+<h2 style="font-size:17px;margin:0 0 10px;">今日商业启示 · 假设</h2>
+<p style="font-size:15px;line-height:1.9;margin:0;">{{ report.business }}</p></div>
+{% if draft_cards %}
+<div style="border-top:2px solid #245a90;margin-top:26px;padding-top:18px;">
+<p style="color:#0e7490;font-size:12px;letter-spacing:2px;margin:0;">MULTI-ACCOUNT VIRAL STUDIO</p>
+<h2 style="font-size:20px;margin:8px 0 14px;color:#102a43;">多平台爆款成稿包（可直接复制发布）</h2>
+{% for card in draft_cards %}
+<div style="border:1px solid #d9e2ec;border-radius:10px;padding:16px;margin-bottom:16px;background:#fafcff;">
+<p style="margin:0 0 6px;font-size:12px;color:#0e7490;font-weight:bold;">{{ card.platform_label }} · {{ card.draft.account_name }}{% if card.draft.style_ids %} · 话术：{{ card.draft.style_ids | join(', ') }}{% endif %}</p>
+<p style="margin:6px 0;font-size:14px;line-height:1.7;"><strong>备选标题：</strong>{{ card.draft.titles | join(' ｜ ') }}</p>
+<p style="margin:6px 0;font-size:14px;line-height:1.7;color:#1d4ed8;"><strong>开头钩子：</strong>{{ card.draft.hook }}</p>
+<div style="margin:10px 0;padding:12px;background:#ffffff;border-left:3px solid #0e7490;font-size:14px;line-height:1.85;white-space:pre-line;">{{ card.draft.body }}</div>
+{% if card.draft.hashtags %}<p style="margin:8px 0 4px;font-size:12px;color:#334e68;">{% for tag in card.draft.hashtags %}#{{ tag.lstrip('#') }} {% endfor %}</p>{% endif %}
+{% if card.draft.cta %}<p style="margin:4px 0 8px;font-size:13px;color:#486581;"><strong>互动结尾：</strong>{{ card.draft.cta }}</p>{% endif %}
+{% if card.sources %}<p style="margin:8px 0 0;font-size:12px;color:#627d98;">事实核验原文：{% for src in card.sources %}<a href="{{ src.url }}" style="color:#1668ad;margin-right:10px;">{{ src.source }} ↗</a>{% endfor %}</p>{% endif %}
+</div>{% endfor %}
+</div>{% endif %}
+<p style="font-size:11px;color:#68788b;line-height:1.8;margin-top:24px;">自动采集与模型辅助分析。事实依据限于所列来源；分析、商业假设及爆款改写内容发稿前请按原文链接复核。</p>
+</td></tr></table></td></tr></table></body></html>

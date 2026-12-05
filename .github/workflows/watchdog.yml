@@ -1,0 +1,42 @@
+name: AI Daily Delivery Watchdog
+
+on:
+  schedule:
+    # Beijing 08:55, 09:55, 10:55. Separate from the main workflow's slots.
+    - cron: '55 0-2 * * *'
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: 'Only inspect delivery, do not create alerts or dispatch recovery'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: ai-digest-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.DAILY_SEND_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check durable QQ delivery and recover missing run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIL_TO_QQ: ${{ secrets.MAIL_TO_QQ }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$CHECK_ONLY" == "true" ]]; then args+=(--check-only); fi
+          python scripts/check_daily_delivery.py "${args[@]}"
